@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+﻿import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import {
   Activity,
   AlertTriangle,
@@ -279,15 +279,15 @@ const FITNESS_GOALS = [
     calDelta: 250,
     proteinPerKg: 2.0,
     fatRatio: 0.25,
-    tip: 'Aim for progressive overload, 1.8–2.2g protein/kg, and a controlled lean calorie surplus.',
+    tip: 'Aim for progressive overload, 1.8â€“2.2g protein/kg, and a controlled lean calorie surplus.',
   },
 ];
 
 const ACTIVITY_LEVELS = [
   { id: 'sedentary', label: 'Sedentary (Desk job, little exercise)', mult: 1.2 },
-  { id: 'light', label: 'Lightly Active (1–3 workouts/week)', mult: 1.375 },
-  { id: 'moderate', label: 'Moderately Active (3–5 workouts/week)', mult: 1.55 },
-  { id: 'active', label: 'Very Active (6–7 hard workouts/week)', mult: 1.725 },
+  { id: 'light', label: 'Lightly Active (1â€“3 workouts/week)', mult: 1.375 },
+  { id: 'moderate', label: 'Moderately Active (3â€“5 workouts/week)', mult: 1.55 },
+  { id: 'active', label: 'Very Active (6â€“7 hard workouts/week)', mult: 1.725 },
   { id: 'athlete', label: 'Athlete (2x daily training / physical job)', mult: 1.9 },
 ];
 
@@ -742,7 +742,7 @@ function SyncStatusBadge({ isOnline, isSyncing, pendingCount, onRetry }: any) {
     return (
       <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#202024] border border-[#FF3030]/40 text-[11px] font-bold text-[#FF3030]">
         <WifiOff className="w-3 h-3" />
-        <span>OFFLINE{pendingCount > 0 ? ` • ${pendingCount}` : ''}</span>
+        <span>OFFLINE{pendingCount > 0 ? ` â€¢ ${pendingCount}` : ''}</span>
       </div>
     );
   }
@@ -754,7 +754,7 @@ function SyncStatusBadge({ isOnline, isSyncing, pendingCount, onRetry }: any) {
       className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#202024] border border-[#303036] hover:border-[#44444D] text-[11px] font-bold text-white transition"
     >
       <span className="w-2 h-2 rounded-full bg-emerald-400" />
-      <span>ONLINE{pendingCount > 0 ? ` • ${pendingCount}` : ''}</span>
+      <span>ONLINE{pendingCount > 0 ? ` â€¢ ${pendingCount}` : ''}</span>
     </button>
   );
 }
@@ -1340,8 +1340,8 @@ function DashboardTab({
           </h1>
           <p className="text-xs text-[#A0A0A5] max-w-xl leading-relaxed">
             {remainingCal > 0
-              ? `${remainingCal.toLocaleString()} kcal remaining today • ${goalInfo.tip}`
-              : `Daily calorie target reached • ${goalInfo.tip}`}
+              ? `${remainingCal.toLocaleString()} kcal remaining today â€¢ ${goalInfo.tip}`
+              : `Daily calorie target reached â€¢ ${goalInfo.tip}`}
           </p>
         </div>
 
@@ -1386,7 +1386,7 @@ function DashboardTab({
         <div className="lg:col-span-2 bg-[#151518] border border-[#303036]/80 rounded-2xl p-5 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-xs font-bold uppercase tracking-wider text-white">Nutrition &amp; Goal Progress</h2>
-            <span className="text-[11px] text-[#A0A0A5]">Red → Yellow → Green</span>
+            <span className="text-[11px] text-[#A0A0A5]">Red â†’ Yellow â†’ Green</span>
           </div>
           <div className="space-y-2.5">
             {barMetrics.map((item) => (
@@ -1457,7 +1457,7 @@ function DashboardTab({
               </div>
             </div>
             <p className="text-[11px] text-[#A0A0A5]">
-              {daySteps.toLocaleString()} steps today • Open Step Counter →
+              {daySteps.toLocaleString()} steps today â€¢ Open Step Counter â†’
             </p>
           </div>
         </div>
@@ -1683,7 +1683,7 @@ function NutritionTab({
                   <div>
                     <p className="text-sm font-semibold text-white leading-snug">{item.name}</p>
                     <p className="text-[11px] text-[#A0A0A5]">
-                      {item.servingLabel} • {item.cal} kcal/100{item.unit}
+                      {item.servingLabel} â€¢ {item.cal} kcal/100{item.unit}
                     </p>
                   </div>
                   <button
@@ -1695,7 +1695,7 @@ function NutritionTab({
                   </button>
                 </div>
                 <div className="flex items-center justify-between text-[11px] text-[#A0A0A5]">
-                  <span>P:{item.pro}g • C:{item.carb}g • F:{item.fat}g</span>
+                  <span>P:{item.pro}g â€¢ C:{item.carb}g â€¢ F:{item.fat}g</span>
                   <button
                     onClick={() => {
                       setSelectedFoodItem(item);
@@ -1735,7 +1735,7 @@ function NutritionTab({
                       <div className="min-w-0">
                         <p className="text-sm font-semibold text-white truncate">{entry.name}</p>
                         <p className="text-[11px] text-[#A0A0A5]">
-                          {entry.quantityLabel} • {entry.calories} kcal • P:{entry.protein}g C:{entry.carbs}g F:{entry.fat}g
+                          {entry.quantityLabel} â€¢ {entry.calories} kcal â€¢ P:{entry.protein}g C:{entry.carbs}g F:{entry.fat}g
                         </p>
                       </div>
                       <div className="flex items-center gap-1 shrink-0">
@@ -1981,7 +1981,7 @@ function AiFoodScannerModal({ selectedMeal, selectedDate, onSaveFood, onClose }:
     setScanning(true);
     setErrorMsg('');
     try {
-      const endpoint = import.meta.env.VITE_AI_SCANNER_ENDPOINT;
+      const endpoint = import.meta.env.VITE_AI_SCANNER_ENDPOINT || '/api/scan-food';
       if (!endpoint) {
         throw new Error(
           'AI recognition backend endpoint (VITE_AI_SCANNER_ENDPOINT) is not configured. Connect a secure serverless API route on Vercel to enable live AI photo recognition without exposing secret keys.'
@@ -2063,7 +2063,7 @@ function AiFoodScannerModal({ selectedMeal, selectedDate, onSaveFood, onClose }:
         {estimate && (
           <div className="space-y-3 pt-2 border-t border-[#303036]">
             <p className="text-[11px] font-bold text-[#FF3030] uppercase">
-              AI Estimate — Review &amp; Edit Before Saving
+              AI Estimate â€” Review &amp; Edit Before Saving
             </p>
             <input
               type="text"
@@ -2426,7 +2426,7 @@ function ActivityTab({
               <div className="p-3 rounded-xl bg-[#202024] border border-[#FF3030]/40 text-xs text-[#A0A0A5] flex items-start gap-2">
                 <AlertTriangle className="w-4 h-4 text-[#FF3030] shrink-0 mt-0.5" />
                 <span>
-                  No physical accelerometer signal detected (normal on desktop browsers). We never simulate fake steps—use manual step entry below or open on a mobile device.
+                  No physical accelerometer signal detected (normal on desktop browsers). We never simulate fake stepsâ€”use manual step entry below or open on a mobile device.
                 </span>
               </div>
             )}
@@ -2474,10 +2474,10 @@ function ActivityTab({
               <div key={s.id} className="p-3 rounded-xl bg-[#202024] flex items-center justify-between">
                 <div>
                   <p className="text-xs font-bold text-white">
-                    Walking Session • {s.steps.toLocaleString()} steps
+                    Walking Session â€¢ {s.steps.toLocaleString()} steps
                   </p>
                   <p className="text-[11px] text-[#A0A0A5]">
-                    {formatDuration(s.durationSec)} • {s.distanceKm} km • {s.caloriesBurned} kcal
+                    {formatDuration(s.durationSec)} â€¢ {s.distanceKm} km â€¢ {s.caloriesBurned} kcal
                   </p>
                 </div>
                 <button
@@ -2491,7 +2491,7 @@ function ActivityTab({
             {dayManualSteps.map((s: any) => (
               <div key={s.id} className="p-3 rounded-xl bg-[#202024] flex items-center justify-between">
                 <div>
-                  <p className="text-xs font-bold text-white">Manual Entry • {s.steps.toLocaleString()} steps</p>
+                  <p className="text-xs font-bold text-white">Manual Entry â€¢ {s.steps.toLocaleString()} steps</p>
                   <p className="text-[11px] text-[#A0A0A5]">
                     {((s.steps * estimateStrideMeters(profile.heightCm)) / 1000).toFixed(2)} km est.
                   </p>
@@ -2695,7 +2695,7 @@ function ProgressTab({
             <div className="p-4 rounded-2xl bg-[#151518] border border-[#303036]/80">
               <p className="text-[10px] font-bold text-[#A0A0A5] uppercase">Change / Left</p>
               <p className="text-sm font-bold mt-1">
-                {weightDelta > 0 ? `+${weightDelta}` : weightDelta} kg • {Math.abs(remainingToTarget)} kg left
+                {weightDelta > 0 ? `+${weightDelta}` : weightDelta} kg â€¢ {Math.abs(remainingToTarget)} kg left
               </p>
             </div>
           </div>
@@ -2848,7 +2848,7 @@ function ProgressTab({
                     <div>
                       <p className="font-bold text-[#FF3030]">{m.date}</p>
                       <p className="text-[#A0A0A5] mt-0.5">
-                        Chest: {m.chest}cm • Waist: {m.waist}cm • Arms: {m.arms}cm • Thighs: {m.thighs}cm • Shoulders: {m.shoulders}cm • Hips: {m.hips}cm
+                        Chest: {m.chest}cm â€¢ Waist: {m.waist}cm â€¢ Arms: {m.arms}cm â€¢ Thighs: {m.thighs}cm â€¢ Shoulders: {m.shoulders}cm â€¢ Hips: {m.hips}cm
                       </p>
                     </div>
                     <button onClick={() => onDeleteMeasurement(m.id)} className="text-[#A0A0A5] hover:text-[#FF3030]">
@@ -3880,3 +3880,4 @@ export default function App() {
   );
 }
   
+
