@@ -1,0 +1,101 @@
+export default async function handler(req, res) {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+
+  if (req.method === "OPTIONS") {
+    return res.status(200).end();
+  }
+
+  if (req.method !== "POST") {
+    return res.status(405).json({
+      error: "Method not allowed"
+    });
+  }
+
+  const apiKey = process.env.GEMINI_API_KEY;
+
+  if (!apiKey) {
+    return res.status(500).json({
+      error: "GEMINI_API_KEY is not configured on Vercel."
+    });
+  }
+
+  try {
+    const { image, mimeType } = req.body || {};
+
+    if (!image || !mimeType) {
+      return res.status(400).json({
+        error: "Image and mimeType are required."
+      });
+    }
+
+    const allowedTypes = [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ];
+
+    if (!allowedTypes.includes(mimeType)) {
+      return res.status(400).json({
+        error: "Unsupported image format."
+      });
+    }
+
+    const response = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey
+        },
+        body: JSON.stringify({
+          contents: [{
+            parts: [
+              {
+                text: "Identify all food items in this image. Estimate serving sizes and nutrition. Return JSON with a foodItems array. Each item must contain name, quantity, calories, protein, carbohydrates, fat, fiber, sugar and sodium. Nutritional values must be estimates."
+              },
+              {
+                inline_data: {
+                  mime_type: mimeType,
+                  data: image
+                }
+              }
+            ]
+          }],
+          generationConfig: {
+            responseMimeType: "application/json"
+          }
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      console.error("Gemini API error:", result);
+
+      return res.status(response.status).json({
+        error: "Gemini could not analyse the image."
+      });
+    }
+
+    const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+    if (!text) {
+      return res.status(502).json({
+        error: "No nutrition result returned."
+      });
+    }
+
+    return res.status(200).json(JSON.parse(text));
+
+  } catch (error) {
+    console.error("Scanner error:", error);
+
+    return res.status(500).json({
+      error: "Internal scanner error."
+    });
+  }
+}
